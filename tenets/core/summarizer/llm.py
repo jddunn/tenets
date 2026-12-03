@@ -306,14 +306,19 @@ class LLMSummarizer:
     def _call_anthropic(self, user_prompt: str) -> str:
         """Call Anthropic API."""
         try:
+            params: dict[str, Any] = {"temperature": self.config.temperature}
+            if self.config.model in {"claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"}:
+                params = {"extra_body": {"output_config": {"effort": "low"}}}
             response = self.client.messages.create(
                 model=self.config.model,
                 messages=[{"role": "user", "content": user_prompt}],
                 system=self.config.system_prompt,
-                temperature=self.config.temperature,
                 max_tokens=self.config.max_tokens,
+                **params,
             )
-            return response.content[0].text
+            if response.stop_reason == "refusal":
+                raise RuntimeError("Anthropic refused the request")
+            return "".join(block.text for block in response.content if block.type == "text")
         except Exception as e:
             raise RuntimeError(f"Anthropic API error: {e}")
 
@@ -348,10 +353,9 @@ class LLMSummarizer:
             "gpt-6.2-sol": {"input": 0.002, "output": 0.010},
             "gpt-6.2-astra": {"input": 0.008, "output": 0.040},
             "gpt-4": {"input": 0.03, "output": 0.06},
-            "gpt-4-turbo": {"input": 0.01, "output": 0.03},
-            "claude-3-opus": {"input": 0.015, "output": 0.075},
-            "claude-3-sonnet": {"input": 0.003, "output": 0.015},
-            "claude-3-haiku": {"input": 0.00025, "output": 0.00125},
+            "claude-opus-5-5": {"input": 0.004, "output": 0.020},
+            "claude-sonnet-5-5": {"input": 0.002, "output": 0.010},
+            "claude-haiku-5-5": {"input": 0.0001, "output": 0.0005},
         }
 
         model_pricing = pricing.get(
@@ -499,7 +503,7 @@ def create_llm_summarizer(
     # Default models for each provider
     default_models = {
         "openai": "gpt-4o-mini",
-        "anthropic": "claude-3-haiku-20240307",
+        "anthropic": "claude-haiku-5-5",
         "openrouter": "openai/gpt-4o-mini",
         "local": "llama2",
     }

@@ -294,7 +294,7 @@ class Tenets:
             files: Paths to analyze. Can be a single path, list of paths, or None
                   to use current directory
             format: Output format - 'markdown', 'xml' (Claude), 'json', or 'html' (interactive report)
-            model: Target LLM model for token counting (e.g., 'gpt-4o', 'claude-3-opus')
+            model: Target LLM model for token counting (e.g., 'gpt-4o', 'claude-opus-5-5')
             max_tokens: Maximum tokens for context (overrides model default)
             mode: Analysis mode - 'fast', 'balanced', or 'thorough'
             include_git: Whether to include git context (commits, contributors, etc.)

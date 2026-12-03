@@ -48,7 +48,7 @@ def distill(
         help="Analysis mode: fast (keywords only), balanced (default), thorough (deep analysis)",
     ),
     model: Optional[str] = typer.Option(
-        None, "--model", help="Target LLM model for token counting (e.g., gpt-4o, claude-3-opus)"
+        None, "--model", help="Target LLM model for token counting (e.g., gpt-4o, claude-opus-5-5)"
     ),
     max_tokens: Optional[int] = typer.Option(
         None, "--max-tokens", help="Maximum tokens for context (overrides model default)"

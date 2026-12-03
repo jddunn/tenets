@@ -168,7 +168,7 @@ class TestDistillMethod:
                 prompt="fix authentication bug",
                 files=["src/auth.py", "src/api.py"],
                 format="xml",
-                model="claude-3-opus",
+                model="claude-opus-5-5",
                 max_tokens=100000,
                 mode="thorough",
                 include_git=True,
@@ -183,7 +183,7 @@ class TestDistillMethod:
         assert call_kwargs["prompt"] == "fix authentication bug"
         assert call_kwargs["paths"] == ["src/auth.py", "src/api.py"]
         assert call_kwargs["format"] == "xml"
-        assert call_kwargs["model"] == "claude-3-opus"
+        assert call_kwargs["model"] == "claude-opus-5-5"
         assert call_kwargs["max_tokens"] == 100000
         assert call_kwargs["mode"] == "thorough"
 
