@@ -85,7 +85,7 @@ Default timeout: 120s. Override with `--timeout <seconds>` or set `--timeout 0` 
 **Options:**
 
 - `--format`, `-f`: Output format: markdown (default), xml, json
-- `--model`, `-m`: Target LLM model (e.g., gpt-4o, claude-3-opus)
+- `--model`, `-m`: Target LLM model (e.g., gpt-4o, claude-opus-5-5)
 - `--output`, `-o`: Save to file instead of stdout
 - `--max-tokens`: Maximum tokens for context
 - `--mode`: Analysis mode: fast, balanced (default), thorough

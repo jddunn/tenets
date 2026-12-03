@@ -40,9 +40,9 @@ _PRICING: dict[str, ModelPricing] = {
     # Deprecated legacy model replaced by gpt-4o-mini
     # "gpt-3.5-turbo": ModelPricing(input_per_1k=0.001, output_per_1k=0.002),
     # Anthropic
-    "claude-3-opus": ModelPricing(input_per_1k=0.015, output_per_1k=0.075),
-    "claude-3-5-sonnet": ModelPricing(input_per_1k=0.003, output_per_1k=0.015),
-    "claude-3-haiku": ModelPricing(input_per_1k=0.00025, output_per_1k=0.00125),
+    "claude-opus-5-5": ModelPricing(input_per_1k=0.004, output_per_1k=0.020),
+    "claude-sonnet-5-5": ModelPricing(input_per_1k=0.002, output_per_1k=0.010),
+    "claude-haiku-5-5": ModelPricing(input_per_1k=0.0001, output_per_1k=0.0005),
 }
 
 _LIMITS: dict[str, ModelLimits] = {
@@ -54,9 +54,9 @@ _LIMITS: dict[str, ModelLimits] = {
     "gpt-4.1": ModelLimits(max_context=128_000, max_output=4_096),
     "gpt-4": ModelLimits(max_context=8_192, max_output=2_048),
     # "gpt-3.5-turbo": ModelLimits(max_context=16_385, max_output=1_024),  # legacy
-    "claude-3-opus": ModelLimits(max_context=200_000, max_output=4_096),
-    "claude-3-5-sonnet": ModelLimits(max_context=200_000, max_output=4_096),
-    "claude-3-haiku": ModelLimits(max_context=200_000, max_output=4_096),
+    "claude-opus-5-5": ModelLimits(max_context=1_000_000, max_output=128_000),
+    "claude-sonnet-5-5": ModelLimits(max_context=1_000_000, max_output=128_000),
+    "claude-haiku-5-5": ModelLimits(max_context=1_000_000, max_output=128_000),
 }
 
 
@@ -64,7 +64,7 @@ def get_model_pricing(model: Optional[str]) -> ModelPricing:
     """Return pricing for a model or a conservative default.
 
     Args:
-        model: Model name (e.g., "gpt-4o", "claude-3-opus"). If None or
+        model: Model name (e.g., "gpt-4o", "claude-opus-5-5"). If None or
             unknown, returns a zero-cost placeholder suitable for dry runs.
 
     Returns:

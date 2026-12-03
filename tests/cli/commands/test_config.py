@@ -38,7 +38,7 @@ def mock_config():
     config.summarizer = MagicMock()
     config.summarizer.default_mode = "auto"
     config.summarizer.target_ratio = 0.3
-    config.summarizer.llm_model = "gpt-3.5-turbo"
+    config.summarizer.llm_model = "gpt-6-luna"
     config.cache = MagicMock()
     config.cache.enabled = True
     config.cache.ttl_days = 7

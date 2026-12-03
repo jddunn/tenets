@@ -255,9 +255,9 @@ class LLMConfig:
             "code_generation": "gpt-4o",
             "semantic_search": "text-embedding-3-small",
             # Anthropic models
-            "anthropic_default": "claude-3-haiku-20240307",
-            "anthropic_analysis": "claude-3-sonnet-20240229",
-            "anthropic_code": "claude-3-opus-20240229",
+            "anthropic_default": "claude-haiku-5-5",
+            "anthropic_analysis": "claude-sonnet-5-5",
+            "anthropic_code": "claude-opus-5-5",
             # Open source via Ollama
             "ollama_default": "llama2",
             "ollama_code": "codellama",
