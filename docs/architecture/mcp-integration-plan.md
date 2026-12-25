@@ -642,7 +642,7 @@ mcp:
    - "Local-first, privacy guaranteed"
 
 3. **For Enterprises**
-   - "Zero data egress - your code stays yours"
+   - "Zero data egress - your code stays on your machine"
    - "Audit logging and compliance"
    - "Custom ML models and integrations"
 
